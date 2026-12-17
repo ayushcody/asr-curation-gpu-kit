@@ -7,6 +7,8 @@ transcribers. It returns their raw outputs in one verifiable zip. Validation,
 scoring, the accept / review / reject decision and the dataset export run
 separately on the data owner's machine.
 
+Background, research and design reasoning: see [RESEARCH.md](RESEARCH.md). Read it first for context.
+
 ```
 audio_pack.zip ──▶ run.py (NVIDIA GPU) ──▶ results_<date>.zip ──▶ check_results.py ──▶ curation stages
 ```
