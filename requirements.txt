@@ -1,0 +1,13 @@
+# Install torch first with the CUDA wheel (see run.sh / run.ps1), then: pip install -r requirements.txt
+numpy>=1.26
+soundfile>=0.12
+soxr>=0.3
+pyyaml>=6.0
+huggingface_hub>=0.25
+silero-vad>=5.1
+pyannote.audio>=3.3
+speechbrain>=1.0
+transformers>=4.44
+faster-whisper>=1.1
+onnxruntime-gpu>=1.20 ; platform_system != "Darwin"
+onnxruntime>=1.20 ; platform_system == "Darwin"

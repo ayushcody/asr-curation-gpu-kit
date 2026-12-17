@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+.cache/
+audio_pack/
+audio_pack*.zip
+results/
+results_*.zip
+*.flac
+*.wav

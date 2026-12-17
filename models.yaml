@@ -1,0 +1,41 @@
+# Every model the kit uses, with the settings it runs them at.
+# Resolved commit SHAs of every model are written to results/env.json.
+
+device: auto            # auto -> cuda if available, else cpu
+
+vad:
+  threshold: 0.5
+  min_speech_ms: 250
+  min_silence_ms: 300
+  speech_pad_ms: 30
+
+diarization:
+  model: pyannote/speaker-diarization-community-1
+  revision: null        # null = latest; the resolved SHA is recorded
+
+segmentation:
+  min_sec: 1.0
+  short_sec: 3.0
+  max_sec: 30.0
+  merge_gap_sec: 0.8
+  pad_sec: 0.15
+  max_overlap_ratio: 0.10
+  bleed_db: 10.0
+
+lid:
+  languages: [as, bn, brx, doi, en, gu, hi, kn, kok, ks, mai, ml, mni, mr, ne, or, pa, sa, sat, sd, ta, te, ur]
+  models:
+    mms: {name: facebook/mms-lid-256, weight: 1.0}
+    voxlingua: {name: speechbrain/lang-id-voxlingua107-ecapa, weight: 0.6}
+  prior: {weight: 1.0, min_sec_for_prior: 3.0}
+  min_confidence: 0.60
+
+whisper:
+  model: large-v3
+  compute_type: float16
+  beam_size: 5
+  temperature: 0.0
+
+indic:
+  model: ai4bharat/indic-conformer-600m-multilingual
+  revision: 2a77d305038dfc502fd9464e7d028b90381976cb
